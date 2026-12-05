@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import {
   SiReact,
   SiNextdotjs,
@@ -58,7 +59,14 @@ export function Hero(): ReactNode {
           <ScaleUnblur className="flex justify-stretch md:justify-end">
             <div className="relative aspect-square w-full md:max-w-105 overflow-hidden rounded-4xl border border-foreground/8 bg-background p-1.5 shadow-sm">
               <div className="relative h-full w-full overflow-hidden rounded-[1.6rem]">
-                {/* portrait goes here */}
+                <Image
+                  src="/kingsford.webp"
+                  alt="Portrait of Kingsford Amekudzi"
+                  fill
+                  priority
+                  sizes="(min-width: 768px) 420px, 100vw"
+                  className="object-cover object-[50%_22%]"
+                />
               </div>
             </div>
           </ScaleUnblur>

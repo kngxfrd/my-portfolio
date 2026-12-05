@@ -40,6 +40,8 @@ type Project = {
   /** Optional real screenshot in /public; replaces the generated cover. */
   image?: string;
   imageAlt?: string;
+  /** Width / height of `image`, so the screenshot is not cropped. */
+  imageRatio?: number;
   live?: string;
   repo?: string;
 };
@@ -57,6 +59,9 @@ const PROJECTS: Project[] = [
     accent: "#1ed760",
     cover: "web",
     tagline: "Meet your audio twin",
+    image: "/projects/twinline.webp",
+    imageAlt: "twinline home page: Your audio twin is a real person",
+    imageRatio: 1891 / 873,
     live: "https://twinline-production.up.railway.app",
     repo: `${GITHUB}/twinline`,
   },
@@ -72,6 +77,10 @@ const PROJECTS: Project[] = [
     accent: "#6b8f71",
     cover: "web",
     tagline: "Reach every customer",
+    image: "/projects/reach.webp",
+    imageAlt:
+      "reach home page: Reach thousands of customers with just one click",
+    imageRatio: 1899 / 880,
     live: "https://reach-sms.onrender.com",
     repo: `${GITHUB}/reach-sms`,
   },
@@ -87,6 +96,9 @@ const PROJECTS: Project[] = [
     accent: "#3b82f6",
     cover: "web",
     tagline: "Links to QR, free",
+    image: "/projects/free-qr.webp",
+    imageAlt: "Free QR Generator: choose what your QR code should do",
+    imageRatio: 1894 / 874,
     live: "https://free-qr-code.site",
     repo: `${GITHUB}/qr-code-generator`,
   },
@@ -102,20 +114,28 @@ const PROJECTS: Project[] = [
     accent: "#f59e0b",
     cover: "web",
     tagline: "Groomers near you",
+    image: "/projects/pawpal.webp",
+    imageAlt:
+      "PawPal GH home page: The premium care your furry friend deserves",
+    imageRatio: 1888 / 872,
     repo: `${GITHUB}/PawPal_frontend`,
   },
   {
     id: "togethere",
     icon: CarFront,
     iconLabel: "Togethere",
-    title: "A car pooling app connecting car owners to commuters.",
+    title: "Linking car owners on a journey to travellers going the same way.",
     description:
-      "A mobile app I created to ease the congestion at transport stations in Ghana by matching drivers with empty seats to people heading the same way.",
+      "Drivers post upcoming trips with open seats, and travellers heading the same route find them on a live map, request a seat and chat before the ride. Built to ease the crush at transport stations in Ghana.",
     meta: "Mobile app developer, 2026",
     stack: ["React Native", "Expo", "NativeWind"],
-    accent: "#8b5cf6",
+    accent: "#c0392b",
     cover: "mobile",
     tagline: "Ride together",
+    image: "/projects/togethere.webp",
+    imageAlt:
+      "Togethere app screens: log in, map of nearby drivers, explore rides and ride history",
+    imageRatio: 2100 / 1200,
     repo: `${GITHUB}/togethere`,
   },
   {
@@ -303,7 +323,11 @@ function ProjectCard({
           rel="noopener noreferrer"
           aria-label={`Open ${project.iconLabel}`}
           className="focus-ring project-card__image ring-foreground/5 bg-foreground/5 relative block w-full overflow-hidden rounded-2xl ring-1"
-          style={{ aspectRatio: 16 / 10 }}
+          style={{
+            aspectRatio: project.image
+              ? (project.imageRatio ?? 16 / 10)
+              : 16 / 10,
+          }}
         >
           <div className="project-card__image-inner absolute inset-0">
             {project.image ? (
@@ -312,7 +336,7 @@ function ProjectCard({
                 alt={project.imageAlt ?? project.iconLabel}
                 fill
                 sizes="(min-width: 1024px) 540px, (min-width: 768px) 45vw, 100vw"
-                className="object-cover"
+                className="object-cover object-top"
                 priority={index < 2}
               />
             ) : (
