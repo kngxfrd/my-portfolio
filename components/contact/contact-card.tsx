@@ -62,7 +62,7 @@ export function ContactCard(): ReactNode {
                     2026 &copy; Built with Next.js
                   </p>
                   <p className="text-[12px] tracking-tight text-foreground/45">
-                    By React Bits Pro
+                    By Kingsford Amekudzi
                   </p>
                 </div>
               </div>

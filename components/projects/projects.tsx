@@ -1,20 +1,28 @@
 import {
   ArrowRight,
+  ArrowUpRight,
+  AudioLines,
   Bot,
-  Compass,
-  Sparkles,
+  CarFront,
+  ChartLine,
+  Clapperboard,
+  Dices,
+  ListTodo,
+  MessageSquareText,
+  PawPrint,
+  QrCode,
+  Zap,
 } from "lucide-react";
-import type { ComponentType, ReactNode } from "react";
+import type { ComponentType, CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { SiGithub } from "react-icons/si";
 
 import { FadeIn } from "@/components/ui/motion-primitives";
 
-/**
- * Project imagery below is mockup-only. All visuals are sourced from
- * Dribbble and credit belongs to the original creators on dribbble.com.
- * Replace these with your own work before shipping.
- */
+const GITHUB = "https://github.com/kngxfrd";
+
+type CoverKind = "web" | "mobile" | "terminal";
 
 type Project = {
   id: string;
@@ -23,51 +31,177 @@ type Project = {
   title: string;
   description: string;
   meta: string;
-  imageRatio: number;
-  image: string;
-  imageAlt: string;
+  stack: string[];
+  /** Accent colour used to paint the generated cover. */
+  accent: string;
+  cover: CoverKind;
+  /** Short line shown inside the generated cover. */
+  tagline: string;
+  /** Optional real screenshot in /public; replaces the generated cover. */
+  image?: string;
+  imageAlt?: string;
+  live?: string;
+  repo?: string;
 };
 
 const PROJECTS: Project[] = [
   {
-    id: "Pawpal",
-    icon: Sparkles,
-    iconLabel: "LOOM",
-    title:
-      "A website that connects pet ownersto available groomers.",
+    id: "twinline",
+    icon: AudioLines,
+    iconLabel: "twinline",
+    title: "Find the real person behind your Spotify Audio Twin.",
     description:
-      "I worked on the frontend of Pawpal during my days as an inter with the Digicoast Ghana. ",
-    meta: "Frontend Developer, 2026",
-    imageRatio: 752 / 497,
-    image:
-      "https://cdn.dribbble.com/userupload/46128964/file/b92b9d268dd928642ca94bd49e32923a.jpg?resize=752x497&vertical=center",
-    imageAlt: "Pawpal",
+      "Upload the Audio Twin card from your Wrapped and twinline matches you with the listener it describes, then links you to their Instagram, X, TikTok, Snapchat or WhatsApp.",
+    meta: "Independent project, 2026",
+    stack: ["JavaScript", "Node.js", "Railway"],
+    accent: "#1ed760",
+    cover: "web",
+    tagline: "Meet your audio twin",
+    live: "https://twinline-production.up.railway.app",
+    repo: `${GITHUB}/twinline`,
   },
   {
-    id: "Togethere",
-    icon: Compass,
+    id: "reach",
+    icon: MessageSquareText,
+    iconLabel: "reach",
+    title: "Bulk SMS for businesses in Ghana.",
+    description:
+      "A web app that lets small businesses send bulk SMS campaigns to their customers, manage contact lists and track delivery from one simple dashboard.",
+    meta: "Independent project, 2026",
+    stack: ["React", "Vite", "Node.js"],
+    accent: "#6b8f71",
+    cover: "web",
+    tagline: "Reach every customer",
+    live: "https://reach-sms.onrender.com",
+    repo: `${GITHUB}/reach-sms`,
+  },
+  {
+    id: "free-qr",
+    icon: QrCode,
+    iconLabel: "Free QR Generator",
+    title: "A site for generating free QR codes.",
+    description:
+      "Turns website links, contacts and more into downloadable QR codes. React and TypeScript on the front, a Django REST API documented with Swagger on the back.",
+    meta: "Independent project, 2025",
+    stack: ["React", "TypeScript", "Django REST"],
+    accent: "#3b82f6",
+    cover: "web",
+    tagline: "Links to QR, free",
+    live: "https://free-qr-code.site",
+    repo: `${GITHUB}/qr-code-generator`,
+  },
+  {
+    id: "pawpal",
+    icon: PawPrint,
+    iconLabel: "PawPal",
+    title: "A website that connects pet owners to available groomers.",
+    description:
+      "I built the frontend of PawPal during my internship with Digicoast Ghana, wiring the UI to a Django REST backend with JWT authentication.",
+    meta: "Frontend developer, 2026",
+    stack: ["React", "TypeScript", "Vite"],
+    accent: "#f59e0b",
+    cover: "web",
+    tagline: "Groomers near you",
+    repo: `${GITHUB}/PawPal_frontend`,
+  },
+  {
+    id: "togethere",
+    icon: CarFront,
     iconLabel: "Togethere",
-    title: "A mobile application to connect car owners to travellers",
+    title: "A car pooling app connecting car owners to commuters.",
     description:
-      "I created this mobile application to help solve the congestion at transport stations in Ghana.",
-    meta: "Mobile app dev, 2026",
-    imageRatio: 1024 / 768,
-    image:
-      "https://cdn.dribbble.com/userupload/24599416/file/original-1ae5075dcd129aebb16bdbca24b41ac7.png?resize=1024x768&vertical=center",
-    imageAlt: "Togethere",
+      "A mobile app I created to ease the congestion at transport stations in Ghana by matching drivers with empty seats to people heading the same way.",
+    meta: "Mobile app developer, 2026",
+    stack: ["React Native", "Expo", "NativeWind"],
+    accent: "#8b5cf6",
+    cover: "mobile",
+    tagline: "Ride together",
+    repo: `${GITHUB}/togethere`,
   },
   {
-    id: "talkback",
-    icon: Bot,
-    iconLabel: "Talkback",
-    title: "A friendlier interface for talking to language models.",
+    id: "smart-energy",
+    icon: Zap,
+    iconLabel: "Smart Energy Monitor",
+    title: "A dashboard for an ESP32 smart energy monitor.",
     description:
-      "An exploration of how AI chat could feel less like a terminal and more like a conversation with a curious friend.",
-    meta: "Independent Project, 2025",
-    imageRatio: 1024 / 768,
-    image:
-      "https://cdn.dribbble.com/userupload/16560717/file/original-c6f745d50302d66609bfe080f99f5396.png?resize=1024x768&vertical=center",
-    imageAlt: "Talkback friendlier AI chat interface mockup",
+      "A full-stack web app that collects readings from an ESP32-based energy monitor and shows power usage over time.",
+    meta: "Hardware + web project, 2026",
+    stack: ["TypeScript", "ESP32", "IoT"],
+    accent: "#eab308",
+    cover: "web",
+    tagline: "Watch every watt",
+    repo: `${GITHUB}/smart-energy-monitor`,
+  },
+  {
+    id: "student-performance",
+    icon: ChartLine,
+    iconLabel: "Student Performance Predictor",
+    title: "Predicting student performance with linear regression.",
+    description:
+      "A machine learning model trained on a student performance dataset to predict results from study habits and prior scores.",
+    meta: "Machine learning, 2026",
+    stack: ["Python", "scikit-learn", "pandas"],
+    accent: "#14b8a6",
+    cover: "terminal",
+    tagline: "python predictor.py",
+    repo: `${GITHUB}/student-performance-predictor`,
+  },
+  {
+    id: "netflix-clone",
+    icon: Clapperboard,
+    iconLabel: "Netflix clone",
+    title: "A streaming UI clone built to practise React.",
+    description:
+      "A recreation of a streaming service home page with rows of titles and a hero banner, built with React and TypeScript.",
+    meta: "Practice project, 2026",
+    stack: ["React", "TypeScript", "Vite"],
+    accent: "#e50914",
+    cover: "web",
+    tagline: "Now streaming",
+    live: "https://netflix-clone-rose-alpha-60.vercel.app",
+    repo: `${GITHUB}/netflix-clone`,
+  },
+  {
+    id: "telegram-bot",
+    icon: Bot,
+    iconLabel: "Telegram bot",
+    title: "A simple Telegram bot written in Python.",
+    description:
+      "A chat bot that responds to commands on Telegram, my first step into working with bot APIs.",
+    meta: "Python project, 2026",
+    stack: ["Python", "Telegram API"],
+    accent: "#229ed9",
+    cover: "terminal",
+    tagline: "python bot.py",
+    repo: `${GITHUB}/telegram-bot`,
+  },
+  {
+    id: "todo",
+    icon: ListTodo,
+    iconLabel: "Todo app",
+    title: "A clean to-do list app.",
+    description:
+      "A React and TypeScript to-do app for adding, completing and clearing tasks.",
+    meta: "Practice project, 2026",
+    stack: ["React", "TypeScript", "Vite"],
+    accent: "#ec4899",
+    cover: "web",
+    tagline: "Get things done",
+    repo: `${GITHUB}/todo_frontend`,
+  },
+  {
+    id: "guessing-game",
+    icon: Dices,
+    iconLabel: "Guessing game",
+    title: "A number guessing game in Python.",
+    description:
+      "A command-line game that picks a secret number and gives hints until you guess it.",
+    meta: "Python project, 2026",
+    stack: ["Python"],
+    accent: "#f97316",
+    cover: "terminal",
+    tagline: "python guess.py",
+    repo: `${GITHUB}/guessing-game`,
   },
 ];
 
@@ -86,13 +220,13 @@ export function Projects({
     <section className="relative w-full">
       <div className="mx-auto w-full max-w-275 px-6 sm:px-10">
         {withHeadline ? (
-          <FadeIn className="flex flex-col items-center gap-5 pb-10 text-center  sm:pb-14">
-            <h2 className="font-serif text-[2.5rem] font-medium leading-[1.05] tracking-tight text-foreground md:text-[3rem] lg:text-[3.5rem]">
+          <FadeIn className="flex flex-col items-center gap-5 pb-10 text-center sm:pb-14">
+            <h2 className="text-foreground font-serif text-[2.5rem] leading-[1.05] font-medium tracking-tight md:text-[3rem] lg:text-[3.5rem]">
               My projects
             </h2>
-            <p className="max-w-[33ch] text-[18px] leading-[1.45] tracking-tight text-foreground/65 sm:text-[20px]">
-              From playful experiments to thoughtful systems, a look at the
-              work I&rsquo;m proud to have shipped.
+            <p className="text-foreground/65 max-w-[33ch] text-[18px] leading-[1.45] tracking-tight sm:text-[20px]">
+              From playful experiments to thoughtful systems, a look at the work
+              I&rsquo;m proud to have shipped.
             </p>
           </FadeIn>
         ) : null}
@@ -103,11 +237,11 @@ export function Projects({
           ))}
         </div>
 
-        {viewMoreVisible ? (
-          <div className="mt-12 flex justify-center sm:mt-16">
+        <div className="mt-12 flex flex-wrap justify-center gap-3 sm:mt-16">
+          {viewMoreVisible ? (
             <Link
               href="/projects"
-              className="border border-foreground/8 focus-ring group inline-flex cursor-pointer items-center gap-2 rounded-xl bg-background px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-foreground/5"
+              className="border-foreground/8 focus-ring group bg-background text-foreground hover:bg-foreground/5 inline-flex cursor-pointer items-center gap-2 rounded-xl border px-5 py-2.5 text-sm font-medium transition-colors"
             >
               View all projects
               <ArrowRight
@@ -115,8 +249,18 @@ export function Projects({
                 aria-hidden="true"
               />
             </Link>
-          </div>
-        ) : null}
+          ) : (
+            <a
+              href={GITHUB}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="border-foreground/8 focus-ring bg-background text-foreground hover:bg-foreground/5 inline-flex items-center gap-2 rounded-xl border px-5 py-2.5 text-sm font-medium transition-colors"
+            >
+              <SiGithub className="h-4 w-4" aria-hidden="true" />
+              More on GitHub
+            </a>
+          )}
+        </div>
       </div>
     </section>
   );
@@ -130,50 +274,201 @@ function ProjectCard({
   index: number;
 }): ReactNode {
   const Icon = project.icon;
+  const primaryHref = project.live ?? project.repo;
+
   return (
     <FadeIn
       delay={Math.min(index * 0.06, 0.3)}
       className="mb-6 break-inside-avoid md:mb-7"
     >
-      <article className="project-card flex cursor-pointer flex-col gap-4 rounded-3xl border border-foreground/8 bg-background p-3 sm:p-3.5">
+      <article className="project-card border-foreground/8 bg-background flex flex-col gap-4 rounded-3xl border p-3 sm:p-3.5">
         <header className="flex items-center gap-2.5 px-1 pt-2">
-          <span className="border-foreground/10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border bg-background">
-            <Icon className="h-3.5 w-3.5 text-foreground" aria-hidden="true" />
+          <span className="border-foreground/10 bg-background inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border">
+            <Icon className="text-foreground h-3.5 w-3.5" aria-hidden="true" />
           </span>
-          <span className="text-sm font-medium tracking-tight text-foreground">
+          <span className="text-foreground text-sm font-medium tracking-tight">
             {project.iconLabel}
           </span>
+          {project.live ? (
+            <span className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              Live
+            </span>
+          ) : null}
         </header>
 
-        <div
-          className="project-card__image ring-foreground/5 relative w-full overflow-hidden rounded-2xl bg-foreground/5 ring-1"
-          style={{ aspectRatio: project.imageRatio }}
+        <a
+          href={primaryHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Open ${project.iconLabel}`}
+          className="focus-ring project-card__image ring-foreground/5 bg-foreground/5 relative block w-full overflow-hidden rounded-2xl ring-1"
+          style={{ aspectRatio: 16 / 10 }}
         >
-          <div className="project-card__image-inner">
-            <Image
-              src={project.image}
-              alt={project.imageAlt}
-              fill
-              sizes="(min-width: 1024px) 540px, (min-width: 768px) 45vw, 100vw"
-              className="object-cover"
-              priority={index < 2}
+          <div className="project-card__image-inner absolute inset-0">
+            {project.image ? (
+              <Image
+                src={project.image}
+                alt={project.imageAlt ?? project.iconLabel}
+                fill
+                sizes="(min-width: 1024px) 540px, (min-width: 768px) 45vw, 100vw"
+                className="object-cover"
+                priority={index < 2}
+              />
+            ) : (
+              <ProjectCover project={project} />
+            )}
+          </div>
+        </a>
+
+        <div className="flex flex-col gap-2.5 px-1 pb-1">
+          <h3 className="text-foreground text-[20px] leading-[1.2] font-medium tracking-tight sm:text-[22px]">
+            {project.title}
+          </h3>
+          <p className="text-foreground/65 text-[14px] leading-normal tracking-tight sm:text-[15px]">
+            {project.description}
+          </p>
+          <ul className="flex flex-wrap gap-1.5 pt-1" aria-label="Tech stack">
+            {project.stack.map((tech) => (
+              <li
+                key={tech}
+                className="border-foreground/8 text-foreground/70 rounded-md border px-2 py-0.5 text-[11px] tracking-tight"
+              >
+                {tech}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <footer className="flex flex-wrap items-center gap-x-4 gap-y-2 px-1 pb-2">
+          <p className="text-foreground/50 mr-auto text-[12px] tracking-tight">
+            {project.meta}
+          </p>
+          {project.live ? (
+            <a
+              href={project.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="focus-ring group text-foreground inline-flex items-center gap-1 rounded text-[13px] font-medium hover:underline"
+            >
+              Visit site
+              <ArrowUpRight
+                className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </a>
+          ) : null}
+          {project.repo ? (
+            <a
+              href={project.repo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="focus-ring text-foreground/70 hover:text-foreground inline-flex items-center gap-1.5 rounded text-[13px] font-medium hover:underline"
+            >
+              <SiGithub className="h-3.5 w-3.5" aria-hidden="true" />
+              Code
+            </a>
+          ) : null}
+        </footer>
+      </article>
+    </FadeIn>
+  );
+}
+
+/**
+ * A generated cover so every project has artwork without stock imagery.
+ * Drop a screenshot in /public/projects and set `image` to replace it.
+ */
+function ProjectCover({ project }: { project: Project }): ReactNode {
+  const Icon = project.icon;
+  const style = {
+    "--accent": project.accent,
+    background: `radial-gradient(120% 90% at 0% 0%, color-mix(in oklab, ${project.accent} 38%, transparent) 0%, transparent 60%), radial-gradient(90% 80% at 100% 100%, color-mix(in oklab, ${project.accent} 26%, transparent) 0%, transparent 65%)`,
+  } as CSSProperties;
+
+  return (
+    <div
+      className="absolute inset-0 flex items-end justify-center overflow-hidden"
+      style={style}
+      aria-hidden="true"
+    >
+      {project.cover === "mobile" ? (
+        <div className="border-foreground/10 bg-background relative mb-[-18%] flex aspect-[9/19] w-[34%] flex-col gap-2 rounded-[1.6rem] border p-3 shadow-xl">
+          <div className="bg-foreground/15 mx-auto h-1.5 w-10 rounded-full" />
+          <span
+            className="mt-2 inline-flex h-8 w-8 items-center justify-center rounded-xl"
+            style={{ background: project.accent }}
+          >
+            <Icon className="h-4 w-4 text-white" />
+          </span>
+          <p className="text-foreground font-serif text-[clamp(14px,2.2vw,20px)] leading-tight">
+            {project.tagline}
+          </p>
+          <div className="bg-foreground/10 mt-1 h-2 w-4/5 rounded-full" />
+          <div className="bg-foreground/10 h-2 w-3/5 rounded-full" />
+          <div
+            className="mt-auto mb-[18%] h-8 rounded-xl"
+            style={{ background: project.accent }}
+          />
+        </div>
+      ) : project.cover === "terminal" ? (
+        <div className="border-foreground/10 relative mb-[-6%] max-h-[88%] w-[78%] overflow-hidden rounded-t-xl border bg-[#0d0d0d] shadow-xl">
+          <div className="flex gap-1.5 border-b border-white/10 px-3 py-2.5">
+            <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+            <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+            <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+          </div>
+          <div className="flex flex-col gap-2 px-4 pt-4 pb-[24%] font-mono text-[clamp(11px,1.6vw,14px)] text-white/80">
+            <p>
+              <span style={{ color: project.accent }}>$</span> {project.tagline}
+            </p>
+            <p className="text-white/50">{project.iconLabel}</p>
+            <p className="flex items-center gap-2">
+              <Icon className="h-4 w-4" />
+              <span style={{ color: project.accent }}>ready</span>
+              <span className="inline-block h-4 w-2 animate-pulse bg-white/70" />
+            </p>
+          </div>
+        </div>
+      ) : (
+        <div className="border-foreground/10 bg-background relative mb-[-6%] max-h-[88%] w-[84%] overflow-hidden rounded-t-xl border shadow-xl">
+          <div className="border-foreground/8 flex items-center gap-1.5 border-b px-3 py-2.5">
+            <span className="bg-foreground/15 h-2.5 w-2.5 rounded-full" />
+            <span className="bg-foreground/15 h-2.5 w-2.5 rounded-full" />
+            <span className="bg-foreground/15 h-2.5 w-2.5 rounded-full" />
+            <span className="bg-foreground/5 text-foreground/40 ml-3 h-4 min-w-0 flex-1 truncate rounded-md px-2 text-[10px] leading-4 whitespace-nowrap">
+              {project.live
+                ? project.live.replace(/^https?:\/\//, "")
+                : `github.com/kngxfrd/${project.repo?.split("/").pop() ?? ""}`}
+            </span>
+          </div>
+          <div className="flex items-start gap-4 px-4 pt-4 pb-[12%] sm:px-5 sm:pt-5">
+            <div className="flex flex-1 flex-col gap-2.5">
+              <span
+                className="inline-flex h-9 w-9 items-center justify-center rounded-xl"
+                style={{ background: project.accent }}
+              >
+                <Icon className="h-4.5 w-4.5 text-white" />
+              </span>
+              <p className="text-foreground font-serif text-[clamp(18px,3vw,28px)] leading-[1.05] tracking-tight">
+                {project.tagline}
+              </p>
+              <div className="bg-foreground/10 h-2 w-4/5 rounded-full" />
+              <div className="bg-foreground/10 h-2 w-3/5 rounded-full" />
+              <div
+                className="mt-1 h-6 w-24 rounded-lg"
+                style={{ background: project.accent }}
+              />
+            </div>
+            <div
+              className="hidden aspect-square w-[34%] rounded-2xl sm:block"
+              style={{
+                background: `linear-gradient(135deg, ${project.accent}, color-mix(in oklab, ${project.accent} 40%, white))`,
+              }}
             />
           </div>
         </div>
-
-        <div className="flex flex-col gap-2.5 px-1 pb-1">
-          <h3 className="text-[20px] font-medium leading-[1.2] tracking-tight text-foreground sm:text-[22px]">
-            {project.title}
-          </h3>
-          <p className="text-[14px] leading-normal tracking-tight text-foreground/65 sm:text-[15px]">
-            {project.description}
-          </p>
-        </div>
-
-        <p className="px-1 pb-2 text-[12px] tracking-tight text-foreground/50">
-          {project.meta}
-        </p>
-      </article>
-    </FadeIn>
+      )}
+    </div>
   );
 }

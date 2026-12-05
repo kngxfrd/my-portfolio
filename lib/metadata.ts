@@ -3,14 +3,14 @@ import type { Metadata } from "next";
 export const siteConfig = {
   name: "Kingsford's Portfolio",
   description:
-    "A modern, accessible portfolio template built with Next.js, Tailwind CSS, and TypeScript.",
-  url: "https://example.com",
+    "Kingsford Amekudzi is a frontend developer, graphic designer and ML engineer building web apps, mobile apps and machine learning projects in Ghana.",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://amekudzi-theta.vercel.app",
   ogImage: "/og-image.png",
-  creator: "@yourhandle",
+  creator: "@kngxfrd1",
   authors: [
     {
       name: "Kingsford Amekudzi",
-      url: "https://example.com",
+      url: "https://github.com/kngxfrd",
     },
   ],
   keywords: [
