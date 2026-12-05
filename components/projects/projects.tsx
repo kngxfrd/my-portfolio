@@ -225,6 +225,12 @@ const PROJECTS: Project[] = [
   },
 ];
 
+// Projects with real screenshots first; generated covers after.
+// Array.prototype.sort is stable, so the order within each group is kept.
+const ORDERED_PROJECTS = [...PROJECTS].sort(
+  (a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image))
+);
+
 export type ProjectsProps = {
   withHeadline?: boolean;
   viewMoreVisible?: boolean;
@@ -234,7 +240,9 @@ export function Projects({
   withHeadline = false,
   viewMoreVisible = false,
 }: ProjectsProps): ReactNode {
-  const items = viewMoreVisible ? PROJECTS.slice(0, 4) : PROJECTS;
+  const items = viewMoreVisible
+    ? ORDERED_PROJECTS.slice(0, 4)
+    : ORDERED_PROJECTS;
 
   return (
     <section className="relative w-full">
@@ -251,7 +259,7 @@ export function Projects({
           </FadeIn>
         ) : null}
 
-        <div className="columns-1 gap-6 md:columns-2 md:gap-7">
+        <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-2 md:gap-7">
           {items.map((project, index) => (
             <ProjectCard key={project.id} project={project} index={index} />
           ))}
@@ -297,10 +305,7 @@ function ProjectCard({
   const primaryHref = project.live ?? project.repo;
 
   return (
-    <FadeIn
-      delay={Math.min(index * 0.06, 0.3)}
-      className="mb-6 break-inside-avoid md:mb-7"
-    >
+    <FadeIn delay={Math.min(index * 0.06, 0.3)} className="h-full">
       <article className="project-card border-foreground/8 bg-background flex flex-col gap-4 rounded-3xl border p-3 sm:p-3.5">
         <header className="flex items-center gap-2.5 px-1 pt-2">
           <span className="border-foreground/10 bg-background inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border">

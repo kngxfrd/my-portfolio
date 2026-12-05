@@ -4,7 +4,7 @@ export const siteConfig = {
   name: "Kingsford's Portfolio",
   description:
     "Kingsford Amekudzi is a frontend developer, graphic designer and ML engineer building web apps, mobile apps and machine learning projects in Ghana.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://amekudzi-theta.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://amekudzi.up.railway.app",
   ogImage: "/og-image.png",
   creator: "@kngxfrd1",
   authors: [
@@ -70,11 +70,6 @@ export const baseMetadata: Metadata = {
     description: siteConfig.description,
     images: [siteConfig.ogImage],
     creator: siteConfig.creator,
-  },
-  icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon-16x16.png",
-    apple: "/apple-icon.png",
   },
   manifest: "/site.webmanifest",
 };
