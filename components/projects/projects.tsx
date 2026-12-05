@@ -9,6 +9,7 @@ import {
   Dices,
   ListTodo,
   MessageSquareText,
+  Palette,
   PawPrint,
   QrCode,
   Zap,
@@ -22,7 +23,7 @@ import { FadeIn } from "@/components/ui/motion-primitives";
 
 const GITHUB = "https://github.com/kngxfrd";
 
-type CoverKind = "web" | "mobile" | "terminal";
+type CoverKind = "web" | "mobile" | "terminal" | "gallery";
 
 type Project = {
   id: string;
@@ -43,6 +44,8 @@ type Project = {
   /** Width / height of `image`, so the screenshot is not cropped. */
   imageRatio?: number;
   live?: string;
+  /** A non-code link, e.g. a design portfolio; makes the whole card clickable. */
+  link?: { href: string; label: string };
   repo?: string;
 };
 
@@ -137,6 +140,23 @@ const PROJECTS: Project[] = [
       "Togethere app screens: log in, map of nearby drivers, explore rides and ride history",
     imageRatio: 2100 / 1200,
     repo: `${GITHUB}/togethere`,
+  },
+  {
+    id: "graphic-design",
+    icon: Palette,
+    iconLabel: "Graphic design",
+    title: "A gallery of my graphic designs.",
+    description:
+      "A collection of my graphic design work made in Photoshop, Illustrator and Figma. Click the card to browse the full folder.",
+    meta: "Graphic designer",
+    stack: ["Photoshop", "Illustrator", "Figma"],
+    accent: "#7c3aed",
+    cover: "gallery",
+    tagline: "Kingsford's Designs",
+    link: {
+      href: "https://drive.google.com/drive/folders/1JV8WA5B1ui312-G0uqhs1ZQsmE3qaKzz",
+      label: "View designs",
+    },
   },
   {
     id: "smart-energy",
@@ -241,7 +261,7 @@ export function Projects({
   viewMoreVisible = false,
 }: ProjectsProps): ReactNode {
   const items = viewMoreVisible
-    ? ORDERED_PROJECTS.slice(0, 4)
+    ? ORDERED_PROJECTS.slice(0, 6)
     : ORDERED_PROJECTS;
 
   return (
@@ -302,11 +322,11 @@ function ProjectCard({
   index: number;
 }): ReactNode {
   const Icon = project.icon;
-  const primaryHref = project.live ?? project.repo;
+  const primaryHref = project.link?.href ?? project.live ?? project.repo;
 
   return (
     <FadeIn delay={Math.min(index * 0.06, 0.3)} className="h-full">
-      <article className="project-card border-foreground/8 bg-background flex flex-col gap-4 rounded-3xl border p-3 sm:p-3.5">
+      <article className="project-card border-foreground/8 bg-background relative flex flex-col gap-4 rounded-3xl border p-3 sm:p-3.5">
         <header className="flex items-center gap-2.5 px-1 pt-2">
           <span className="border-foreground/10 bg-background inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border">
             <Icon className="text-foreground h-3.5 w-3.5" aria-hidden="true" />
@@ -373,6 +393,20 @@ function ProjectCard({
           <p className="text-foreground/50 mr-auto text-[12px] tracking-tight">
             {project.meta}
           </p>
+          {project.link ? (
+            <a
+              href={project.link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="focus-ring group text-foreground inline-flex items-center gap-1 rounded text-[13px] font-medium after:absolute after:inset-0 after:rounded-3xl hover:underline"
+            >
+              {project.link.label}
+              <ArrowUpRight
+                className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </a>
+          ) : null}
           {project.live ? (
             <a
               href={project.live}
@@ -421,7 +455,30 @@ function ProjectCover({ project }: { project: Project }): ReactNode {
       style={style}
       aria-hidden="true"
     >
-      {project.cover === "mobile" ? (
+      {project.cover === "gallery" ? (
+        <div className="relative grid h-[78%] w-[84%] grid-cols-3 grid-rows-2 gap-3 self-center">
+          {[0, 1, 2, 3, 4].map((i) => (
+            <div
+              key={i}
+              className={`border-foreground/8 rounded-xl border shadow-md ${i === 0 ? "row-span-2" : ""}`}
+              style={{
+                background:
+                  i === 0
+                    ? `linear-gradient(160deg, ${project.accent}, color-mix(in oklab, ${project.accent} 45%, #f97316))`
+                    : i === 3
+                      ? "#0a0a0a"
+                      : `color-mix(in oklab, ${project.accent} ${18 + i * 12}%, white)`,
+              }}
+            />
+          ))}
+          <div className="bg-background absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-full px-4 py-2 shadow-lg">
+            <Icon className="h-4 w-4" />
+            <span className="font-serif text-[clamp(13px,1.8vw,17px)] whitespace-nowrap">
+              {project.tagline}
+            </span>
+          </div>
+        </div>
+      ) : project.cover === "mobile" ? (
         <div className="border-foreground/10 bg-background relative mb-[-18%] flex aspect-[9/19] w-[34%] flex-col gap-2 rounded-[1.6rem] border p-3 shadow-xl">
           <div className="bg-foreground/15 mx-auto h-1.5 w-10 rounded-full" />
           <span

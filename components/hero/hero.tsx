@@ -43,14 +43,17 @@ export function Hero(): ReactNode {
             </p>
 
             <h1 className="text-[2.75rem] font-medium leading-[1.05] tracking-tight text-foreground md:text-[2.5rem] lg:text-[3.65rem]">
-              <span className="block whitespace-nowrap">Frontend developer,</span>
+              <span className="block whitespace-nowrap">Software engineer,</span>
+              <span className="block whitespace-nowrap">Web developer,</span>
               <span className="block whitespace-nowrap">Graphic designer</span>
               <span className="block whitespace-nowrap">& ML engineer</span>
             </h1>
 
             <p className="max-w-[34ch] text-[22px] leading-[1.4] tracking-tight text-foreground/65">
-              Developer and engineer focused on building interactive and beautiful screens and
-              training models.
+              I build fast, accessible web and mobile apps, design posters and brand visuals, and
+              train machine learning models. A computer science student at KNUST in Ghana, I enjoy
+              turning real local problems, from crowded transport stations to reaching customers
+              by SMS, into products people actually use.
             </p>
 
             <HeroCtas />
