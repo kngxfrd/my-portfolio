@@ -9,6 +9,11 @@ import {
   SiPython,
   SiPytorch,
   SiTensorflow,
+  SiNumpy,
+  SiPandas,
+  SiScikitlearn,
+  SiJupyter,
+  SiGit,
 } from "react-icons/si";
 import { DiPhotoshop, DiIllustrator } from "react-icons/di";
 
@@ -30,6 +35,11 @@ const techLogos = [
   { node: <SiPython />, title: "Python", href: "https://www.python.org" },
   { node: <SiPytorch />, title: "PyTorch", href: "https://pytorch.org" },
   { node: <SiTensorflow />, title: "TensorFlow", href: "https://www.tensorflow.org" },
+  { node: <SiNumpy />, title: "NumPy", href: "https://numpy.org" },
+  { node: <SiPandas />, title: "pandas", href: "https://pandas.pydata.org" },
+  { node: <SiScikitlearn />, title: "scikit-learn", href: "https://scikit-learn.org" },
+  { node: <SiJupyter />, title: "Jupyter", href: "https://jupyter.org" },
+  { node: <SiGit />, title: "Git", href: "https://git-scm.com" },
 ];
 
 export function Hero(): ReactNode {
@@ -50,10 +60,10 @@ export function Hero(): ReactNode {
             </h1>
 
             <p className="max-w-[34ch] text-[22px] leading-[1.4] tracking-tight text-foreground/65">
-              I build fast, accessible web and mobile apps, design posters and brand visuals, and
-              train machine learning models. A computer science student at KNUST in Ghana, I enjoy
-              turning real local problems, from crowded transport stations to reaching customers
-              by SMS, into products people actually use.
+              I build fast, accessible web and mobile apps, design brand visuals, and turn data into
+              insight, from exploring and visualising datasets with NumPy, pandas and Matplotlib to
+              training machine learning models. A computer science student at KNUST in Ghana, I enjoy
+              turning real local problems into products people actually use.
             </p>
 
             <HeroCtas />

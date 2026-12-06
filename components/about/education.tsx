@@ -4,7 +4,8 @@ type Entry = {
   school: string;
   degree: string;
   period: string;
-  slug?: string;
+  /** Badge image in /public. */
+  logo?: string;
 };
 
 const ENTRIES: Entry[] = [
@@ -12,11 +13,13 @@ const ENTRIES: Entry[] = [
     school: "Adisadel College",
     degree: "General Science",
     period: "2020 – 2023",
+    logo: "/logos/adisadel.webp",
   },
   {
     school: "KNUST",
-    degree: "BsC. Computer Science",
-    period: "2024-2027",
+    degree: "BSc. Computer Science",
+    period: "2024 – 2027",
+    logo: "/logos/knust.webp",
   },
 ];
 
@@ -59,17 +62,17 @@ function SchoolLogo({ entry }: { entry: Entry }): ReactNode {
   const initials = entry.school.charAt(0);
   return (
     <span
-      className="border-foreground/15 inline-flex h-12 w-12 shrink-0 items-center justify-center border"
+      className="ring-foreground/8 inline-flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden bg-white ring-1 dark:ring-white/10"
       aria-hidden="true"
       style={{ borderRadius: 14 }}
     >
-      {entry.slug ? (
+      {entry.logo ? (
         <img
-          src={`https://cdn.simpleicons.org/${entry.slug}`}
+          src={entry.logo}
           alt=""
-          width={24}
-          height={24}
-          className="h-6 w-6"
+          width={36}
+          height={36}
+          className="h-9 w-9 object-contain"
           draggable={false}
         />
       ) : (

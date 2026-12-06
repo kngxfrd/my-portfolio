@@ -8,7 +8,8 @@ type Entry = {
   company: string;
   role: string;
   period: string;
-  slug?: string;
+  /** Logo image in /public. */
+  logo?: string;
   brand?: string;
 };
 
@@ -17,28 +18,25 @@ const ENTRIES: Entry[] = [
     company: "The Digicoast",
     role: "Frontend Developer (intern)",
     period: "May 2026 – Jun 2026",
-    slug: "linear",
-    brand: "#5E6AD2",
+    logo: "/logos/digicoast.png",
   },
   {
     company: "The Lords Apple International Sch.",
     role: "Teacher",
     period: "Sept 2024 – Dec 2024",
-    slug: "vercel",
-    brand: "#0a0a0a",
+    brand: "#7f1d1d",
   },
   {
     company: "School 2",
     role: "Teacher",
     period: "Sept 2025 – Dec 2025",
-    slug: "stripe",
-    brand: "#635BFF",
+    brand: "#1e3a8a",
   },
   {
     company: "Freelance",
     role: "Graphic designer",
     period: "2024 – Present",
-    brand: "#0AE448",
+    brand: "#7c3aed",
   },
 ];
 
@@ -153,16 +151,16 @@ function CompanyLogo({ entry }: { entry: Entry }): ReactNode {
       aria-hidden="true"
       style={{
         borderRadius: 14,
-        ...(entry.slug ? {} : { backgroundColor: entry.brand }),
+        ...(entry.logo ? {} : { backgroundColor: entry.brand }),
       }}
     >
-      {entry.slug ? (
+      {entry.logo ? (
         <img
-          src={`https://cdn.simpleicons.org/${entry.slug}`}
+          src={entry.logo}
           alt=""
-          width={24}
-          height={24}
-          className="h-6 w-6"
+          width={28}
+          height={28}
+          className="h-7 w-7 object-contain"
           draggable={false}
         />
       ) : (

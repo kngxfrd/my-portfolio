@@ -1,29 +1,64 @@
 "use client";
 
-import { RotateCcw } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ChartScatter, RotateCcw } from "lucide-react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ComponentType,
+  type ReactNode,
+} from "react";
+import { DiIllustrator, DiPhotoshop } from "react-icons/di";
+import {
+  SiDjango,
+  SiExpo,
+  SiFigma,
+  SiGit,
+  SiGithub,
+  SiJupyter,
+  SiNextdotjs,
+  SiNumpy,
+  SiPandas,
+  SiPython,
+  SiPytorch,
+  SiReact,
+  SiScikitlearn,
+  SiTailwindcss,
+  SiTensorflow,
+  SiTypescript,
+} from "react-icons/si";
 
 type Chip = {
   label: string;
-  slug: string;
-  bg: string;
-  fg: string;
-  iconUrl?: string;
+  icon: ComponentType<{ className?: string }>;
+  /** Brand colour for the icon tile. */
+  color: string;
 };
 
 const CHIPS: Chip[] = [
-  { label: "React", slug: "react", bg: "#1FB6CB", fg: "#ffffff" },
-  { label: "Photoshop", slug: "photoshop", bg: "#1f1f1f", fg: "#ffffff" },
-  { label: "TypeScript", slug: "typescript", bg: "#2F74C0", fg: "#ffffff" },
-  { label: "Python", slug: "python", bg: "#1f1f1f", fg: "#3776AB" },
-  { label: "NumPy", slug: "numpy", bg: "#1f1f1f", fg: "#013243" },
-  { label: "GitHub", slug: "github", bg: "#181717", fg: "#ffffff" },
-  { label: "Vercel", slug: "vercel", bg: "#0a0a0a", fg: "#ffffff" },
-  { label: "Tailwind CSS", slug: "tailwindcss", bg: "#2BBCF5", fg: "#ffffff" },
+  { label: "React", icon: SiReact, color: "#149ECA" },
+  { label: "Next.js", icon: SiNextdotjs, color: "#000000" },
+  { label: "TypeScript", icon: SiTypescript, color: "#3178C6" },
+  { label: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4" },
+  { label: "React Native", icon: SiExpo, color: "#1B1F23" },
+  { label: "Python", icon: SiPython, color: "#3776AB" },
+  { label: "NumPy", icon: SiNumpy, color: "#4D77CF" },
+  { label: "pandas", icon: SiPandas, color: "#150458" },
+  { label: "Matplotlib", icon: ChartScatter, color: "#11557C" },
+  { label: "scikit-learn", icon: SiScikitlearn, color: "#F7931E" },
+  { label: "Jupyter", icon: SiJupyter, color: "#F37626" },
+  { label: "TensorFlow", icon: SiTensorflow, color: "#FF6F00" },
+  { label: "PyTorch", icon: SiPytorch, color: "#EE4C2C" },
+  { label: "Django", icon: SiDjango, color: "#0C4B33" },
+  { label: "Git", icon: SiGit, color: "#F05032" },
+  { label: "GitHub", icon: SiGithub, color: "#181717" },
+  { label: "Figma", icon: SiFigma, color: "#A259FF" },
+  { label: "Photoshop", icon: DiPhotoshop, color: "#001E36" },
+  { label: "Illustrator", icon: DiIllustrator, color: "#FF9A00" },
 ];
 
 const CHIP_RADIUS = 14;
-const ICON_RADIUS = 10;
+const ICON_RADIUS = 9;
 const WALL_PAD = 16;
 
 type ChipState = {
@@ -106,7 +141,7 @@ export function Stack(): ReactNode {
         const minX = WALL_PAD + halfW + 4;
         const maxX = width - WALL_PAD - halfW - 4;
         const x = minX + Math.random() * Math.max(1, maxX - minX);
-        const y = -80 - i * 60 - Math.random() * 120;
+        const y = -60 - i * 45 - Math.random() * 100;
         const body = Bodies.rectangle(x, y, w, h, {
           chamfer: { radius: CHIP_RADIUS },
           restitution: 0.35,
@@ -210,7 +245,7 @@ export function Stack(): ReactNode {
         </h3>
       </div>
 
-      <div className="border-foreground/5 bg-foreground/2 dark:bg-foreground/5 relative h-40 overflow-hidden rounded-4xl border sm:h-64">
+      <div className="border-foreground/5 bg-foreground/2 dark:bg-foreground/5 relative h-72 overflow-hidden rounded-4xl border sm:h-96">
         <button
           type="button"
           onClick={() => setResetKey((k) => k + 1)}
@@ -259,30 +294,23 @@ export function Stack(): ReactNode {
 }
 
 function ChipPill({ chip }: { chip: Chip }): ReactNode {
+  const Icon = chip.icon;
   return (
     <div
-      className="dark:ring-1 dark:ring-white/15 inline-flex items-center gap-2 p-1 pr-2 text-[15px] font-medium tracking-tight sm:text-[16px]"
-      style={{
-        backgroundColor: chip.bg,
-        color: chip.fg,
-        borderRadius: `${CHIP_RADIUS}px`,
-      }}
+      className="border-foreground/10 bg-background text-foreground inline-flex items-center gap-2 border p-1 pr-3 text-[14px] font-medium tracking-tight shadow-[0_1px_2px_rgb(0_0_0/0.06),0_4px_12px_-4px_rgb(0_0_0/0.12)] sm:text-[15px] dark:shadow-none"
+      style={{ borderRadius: `${CHIP_RADIUS}px` }}
     >
       <span
-        className="inline-flex h-8 w-8 items-center justify-center bg-white/95"
-        style={{ borderRadius: `${ICON_RADIUS}px` }}
+        className="inline-flex h-7 w-7 items-center justify-center text-white"
+        style={{
+          borderRadius: `${ICON_RADIUS}px`,
+          background: `linear-gradient(145deg, color-mix(in oklab, ${chip.color} 78%, white), ${chip.color})`,
+        }}
         aria-hidden="true"
       >
-        <img
-          src={chip.iconUrl ?? `https://cdn.simpleicons.org/${chip.slug}`}
-          alt=""
-          width={18}
-          height={18}
-          className="h-5 w-5"
-          draggable={false}
-        />
+        <Icon className="h-4 w-4" />
       </span>
-      <span>{chip.label}</span>
+      <span className="whitespace-nowrap">{chip.label}</span>
     </div>
   );
 }
