@@ -81,14 +81,9 @@ export function ContactCard(): ReactNode {
                   />
                   <WhatsAppButton />
                 </div>
-                <div className="flex flex-col items-center gap-1 text-center">
-                  <p className="text-foreground/70 text-[13px] tracking-tight">
-                    2026 &copy; Built with Next.js
-                  </p>
-                  <p className="text-foreground/45 text-[12px] tracking-tight">
-                    By Kingsford Amekudzi
-                  </p>
-                </div>
+                <p className="text-foreground/55 text-center text-[13px] tracking-tight">
+                  &copy; 2026 Kingsford Amekudzi
+                </p>
               </div>
             </div>
           </div>
