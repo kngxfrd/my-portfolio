@@ -1,9 +1,16 @@
 import { Mail } from "lucide-react";
 import type { ComponentType, ReactNode } from "react";
 import { FaLinkedinIn } from "react-icons/fa";
-import { SiGithub, SiInstagram, SiTiktok, SiX } from "react-icons/si";
+import {
+  SiGithub,
+  SiInstagram,
+  SiSnapchat,
+  SiTiktok,
+  SiX,
+} from "react-icons/si";
 
 import { ContactCardCtas } from "./contact-card-ctas";
+import { WhatsAppButton } from "./whatsapp-button";
 import { FadeIn } from "@/components/ui/motion-primitives";
 import { ShaderFlow } from "../shaders/shader-flow";
 import { MAILTO, SOCIALS } from "@/lib/contact";
@@ -67,6 +74,12 @@ export function ContactCard(): ReactNode {
                     label="TikTok"
                     icon={SiTiktok}
                   />
+                  <SocialIcon
+                    href={SOCIALS.snapchat}
+                    label="Snapchat"
+                    icon={SiSnapchat}
+                  />
+                  <WhatsAppButton />
                 </div>
                 <div className="flex flex-col items-center gap-1 text-center">
                   <p className="text-foreground/70 text-[13px] tracking-tight">
