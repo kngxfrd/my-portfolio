@@ -15,6 +15,14 @@ export const SOCIALS = {
   x: "https://x.com/kngxfrd1",
   instagram: "https://www.instagram.com/kngxfrd",
   tiktok: "https://www.tiktok.com/@kngxfrd",
+  snapchat: "https://www.snapchat.com/add/kngxfrd",
   /** Set to your profile URL, e.g. https://www.linkedin.com/in/your-name, to show the button. */
-  linkedin: "https://www.linkedin.com/in/kingsford-amekudzi-7371b843b" as string,
+  linkedin:
+    "https://www.linkedin.com/in/kingsford-amekudzi-7371b843b" as string,
 };
+
+/**
+ * WhatsApp username (no @). WhatsApp has no confirmed web link for usernames
+ * yet, so the button copies it for visitors to search in the app.
+ */
+export const WHATSAPP_USERNAME = "kngxfrd";
