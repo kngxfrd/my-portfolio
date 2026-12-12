@@ -1,22 +1,56 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { Check, Copy, Mail } from "lucide-react";
-import { useState } from "react";
+import {
+  Check,
+  ChevronDown,
+  Copy,
+  Mail,
+  SquareArrowOutUpRight,
+} from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
 
-const EMAIL = "amekudzikingsford014@gmail.com";
+import { EMAIL, GMAIL_COMPOSE, MAILTO } from "@/lib/contact";
+
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export function ContactButton(): ReactNode {
+/**
+ * "Contact" opens a small menu: email app, Gmail in the browser, or copy the
+ * address. Works the same with a mouse, keyboard or touch.
+ */
+export function ContactButton({
+  placement = "bottom",
+}: {
+  /** Open the menu above the button where space below is clipped. */
+  placement?: "top" | "bottom";
+}): ReactNode {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const menuId = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointer = (e: PointerEvent): void => {
+      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent): void => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
   const handleCopy = async (): Promise<void> => {
+    let ok = false;
     try {
       await navigator.clipboard.writeText(EMAIL);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1600);
+      ok = true;
     } catch {
       const ta = document.createElement("textarea");
       ta.value = EMAIL;
@@ -25,90 +59,102 @@ export function ContactButton(): ReactNode {
       document.body.appendChild(ta);
       ta.select();
       try {
-        document.execCommand("copy");
-        setCopied(true);
-        window.setTimeout(() => setCopied(false), 1600);
-      } catch {}
+        ok = document.execCommand("copy");
+      } catch {
+        ok = false;
+      }
       document.body.removeChild(ta);
+    }
+    if (ok) {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
     }
   };
 
+  const itemClass =
+    "focus-ring flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-foreground transition-colors hover:bg-foreground/5";
+
   return (
-    <motion.button
-      type="button"
-      layout
-      onClick={handleCopy}
-      onHoverStart={() => setOpen(true)}
-      onHoverEnd={() => setOpen(false)}
-      onFocus={() => setOpen(true)}
-      onBlur={() => setOpen(false)}
-      aria-label={
-        copied ? "Email copied" : open ? `Copy ${EMAIL}` : "Show email"
-      }
-      transition={{ layout: { duration: 0.55, ease: EASE } }}
-      style={{ borderRadius: 12 }}
-      className="focus-ring relative inline-flex h-11 cursor-pointer items-center justify-center bg-foreground px-5 text-sm font-medium text-background"
-    >
-      <motion.span
-        layout="position"
-        className="relative inline-flex items-center"
+    <div ref={rootRef} className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-controls={menuId}
+        style={{ borderRadius: 12 }}
+        className="focus-ring bg-foreground text-background inline-flex h-11 cursor-pointer items-center justify-center gap-2 px-5 text-sm font-medium transition-opacity hover:opacity-90"
       >
-        <AnimatePresence initial={false} mode="popLayout">
-          {open ? (
-            <motion.span
-              key="email"
-              layout="position"
-              initial={{ opacity: 0, filter: "blur(8px)" }}
-              animate={{ opacity: 1, filter: "blur(0px)" }}
-              exit={{ opacity: 0, filter: "blur(8px)" }}
-              transition={{ duration: 0.35, ease: EASE }}
-              className="inline-flex items-center gap-2 whitespace-nowrap"
-            >
-              <span className="relative inline-flex h-4 w-4 shrink-0 items-center justify-center">
-                <AnimatePresence initial={false} mode="wait">
-                  {copied ? (
-                    <motion.span
-                      key="check"
-                      initial={{ scale: 0.5, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      exit={{ scale: 0.5, opacity: 0 }}
-                      transition={{ duration: 0.2, ease: EASE }}
-                      className="inline-flex"
-                    >
-                      <Check className="h-4 w-4" aria-hidden="true" />
-                    </motion.span>
-                  ) : (
-                    <motion.span
-                      key="copy"
-                      initial={{ scale: 0.5, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      exit={{ scale: 0.5, opacity: 0 }}
-                      transition={{ duration: 0.2, ease: EASE }}
-                      className="inline-flex"
-                    >
-                      <Copy className="h-4 w-4" aria-hidden="true" />
-                    </motion.span>
-                  )}
-                </AnimatePresence>
-              </span>
-              <span className="tabular-nums">{EMAIL}</span>
-            </motion.span>
-          ) : (
-            <motion.span
-              key="contact"
-              layout="position"
-              initial={{ opacity: 0, filter: "blur(8px)" }}
-              animate={{ opacity: 1, filter: "blur(0px)" }}
-              exit={{ opacity: 0, filter: "blur(8px)" }}
-              transition={{ duration: 0.35, ease: EASE }}
-              className="inline-flex items-center gap-2 whitespace-nowrap"
+        <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+        Contact
+        <ChevronDown
+          className={`h-3.5 w-3.5 transition-transform duration-300 ${open ? "rotate-180" : ""}`}
+          aria-hidden="true"
+        />
+      </button>
+
+      <AnimatePresence>
+        {open ? (
+          <motion.div
+            id={menuId}
+            role="menu"
+            initial={{
+              opacity: 0,
+              y: placement === "top" ? 6 : -6,
+              scale: 0.98,
+            }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: placement === "top" ? 6 : -6, scale: 0.98 }}
+            transition={{ duration: 0.2, ease: EASE }}
+            className={`border-foreground/10 bg-background absolute left-0 z-50 w-72 rounded-2xl border p-1.5 shadow-xl ${placement === "top" ? "bottom-full mb-2 origin-bottom-left" : "top-full mt-2 origin-top-left"}`}
+          >
+            <p className="text-foreground/55 truncate px-3 pt-2 pb-1.5 text-xs">
+              {EMAIL}
+            </p>
+            <a
+              role="menuitem"
+              href={MAILTO}
+              onClick={() => setOpen(false)}
+              className={itemClass}
             >
               <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>Contact</span>
-            </motion.span>
-          )}
-        </AnimatePresence>
-      </motion.span>
-    </motion.button>
+              Send an email
+            </a>
+            <a
+              role="menuitem"
+              href={GMAIL_COMPOSE}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+              className={itemClass}
+            >
+              <SquareArrowOutUpRight
+                className="h-4 w-4 shrink-0"
+                aria-hidden="true"
+              />
+              Write in Gmail
+            </a>
+            <button
+              type="button"
+              role="menuitem"
+              onClick={handleCopy}
+              className={`${itemClass} cursor-pointer`}
+            >
+              {copied ? (
+                <Check
+                  className="h-4 w-4 shrink-0 text-emerald-600"
+                  aria-hidden="true"
+                />
+              ) : (
+                <Copy className="h-4 w-4 shrink-0" aria-hidden="true" />
+              )}
+              <span aria-live="polite">
+                {copied ? "Copied!" : "Copy email address"}
+              </span>
+            </button>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+    </div>
   );
 }
