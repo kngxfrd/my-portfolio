@@ -2,8 +2,10 @@ import {
   ArrowRight,
   ArrowUpRight,
   AudioLines,
+  BookOpen,
   Bot,
   CarFront,
+  Route,
   ChartLine,
   Clapperboard,
   Dices,
@@ -142,6 +144,42 @@ const PROJECTS: Project[] = [
     repo: `${GITHUB}/togethere`,
   },
   {
+    id: "pneuma",
+    icon: BookOpen,
+    iconLabel: "Pneuma",
+    title: "Scripture on the screen before the pastor finishes saying it.",
+    description:
+      "Pneuma listens to the sermon and puts the verse, the next verse and the Hebrew or Greek word behind it on the church projector by itself. I redesigned its landing page, blog and app: a white and leather look with letters drifting across the hero.",
+    meta: "UI/UX redesign, 2026",
+    stack: ["HTML", "CSS", "JavaScript", "WebGL"],
+    accent: "#6c1b22",
+    cover: "web",
+    tagline: "The verse is up.",
+    image: "/projects/pneuma.webp",
+    imageAlt:
+      "Pneuma landing page: The verse is up before the pastor finishes saying it, with leather-red letters sweeping across the page",
+    imageRatio: 960 / 600,
+    live: "https://pneuma.twelvesixeight.com",
+  },
+  {
+    id: "togethere-web",
+    icon: Route,
+    iconLabel: "Togethere web",
+    title: "Share the road: Togethere as an installable web app.",
+    description:
+      'The web version of Togethere, built for the AWS "Amplify Your Ideas" hackathon. Drivers post trips at a price they set, riders going the same way ask for a seat and chat to agree a meeting point, then board with a four-digit code. Works in any country and installs to a phone\'s home screen.',
+    meta: "AWS Amplify hackathon, 2026",
+    stack: ["React", "TypeScript", "AWS Amplify", "Postgres"],
+    accent: "#f5b52e",
+    cover: "web",
+    tagline: "Share the road.",
+    image: "/projects/togethere-web.webp",
+    imageAlt:
+      "Togethere web landing page: Share the road, two friends sitting on a car roof at sunset",
+    imageRatio: 960 / 600,
+    repo: `${GITHUB}/togethere-web`,
+  },
+  {
     id: "graphic-design",
     icon: Palette,
     iconLabel: "Graphic design",
@@ -245,11 +283,11 @@ const PROJECTS: Project[] = [
   },
 ];
 
-// Projects with real screenshots first; generated covers after.
-// Array.prototype.sort is stable, so the order within each group is kept.
-const ORDERED_PROJECTS = [...PROJECTS].sort(
-  (a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image))
-);
+// Projects with real screenshots first, then the design gallery, then
+// generated covers. Array.prototype.sort is stable, so order within each
+// group is kept.
+const rank = (p: Project): number => (p.image ? 2 : p.link ? 1 : 0);
+const ORDERED_PROJECTS = [...PROJECTS].sort((a, b) => rank(b) - rank(a));
 
 export type ProjectsProps = {
   withHeadline?: boolean;
@@ -261,7 +299,7 @@ export function Projects({
   viewMoreVisible = false,
 }: ProjectsProps): ReactNode {
   const items = viewMoreVisible
-    ? ORDERED_PROJECTS.slice(0, 6)
+    ? ORDERED_PROJECTS.slice(0, 8)
     : ORDERED_PROJECTS;
 
   return (
