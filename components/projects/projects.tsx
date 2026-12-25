@@ -68,6 +68,7 @@ const PROJECTS: Project[] = [
     imageAlt:
       "Togethere web landing page: Fill the car. Free the road., two friends sitting on a car roof at sunset",
     imageRatio: 960 / 600,
+    live: "https://togethere.amplify.app",
     repo: `${GITHUB}/togethere-web`,
   },
   {
