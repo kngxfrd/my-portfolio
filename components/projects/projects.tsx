@@ -53,6 +53,24 @@ type Project = {
 
 const PROJECTS: Project[] = [
   {
+    id: "togethere-web",
+    icon: Route,
+    iconLabel: "Togethere web",
+    title: "Fill the car, free the road: Togethere on the web and on your phone.",
+    description:
+      'The web version of Togethere, built for the AWS "Amplify Your Ideas" hackathon. Drivers post trips at a price they set, riders going the same way ask for a seat and chat to agree a meeting point, then board with a four-digit code. Works in any country and runs on a laptop or a phone, where it installs to the home screen like an app.',
+    meta: "Web and mobile, AWS hackathon 2026",
+    stack: ["React", "TypeScript", "PWA", "AWS Amplify", "Postgres"],
+    accent: "#f5b52e",
+    cover: "web",
+    tagline: "Fill the car.",
+    image: "/projects/togethere-web.webp",
+    imageAlt:
+      "Togethere web landing page: Fill the car. Free the road., two friends sitting on a car roof at sunset",
+    imageRatio: 960 / 600,
+    repo: `${GITHUB}/togethere-web`,
+  },
+  {
     id: "pneuma",
     icon: BookOpen,
     iconLabel: "Pneuma",
@@ -69,24 +87,6 @@ const PROJECTS: Project[] = [
       "Pneuma landing page: The verse is up before the pastor finishes saying it, with leather-red letters sweeping across the page",
     imageRatio: 960 / 600,
     live: "https://pneuma.twelvesixeight.com",
-  },
-  {
-    id: "togethere-web",
-    icon: Route,
-    iconLabel: "Togethere web",
-    title: "Share the road: Togethere as an installable web app.",
-    description:
-      'The web version of Togethere, built for the AWS "Amplify Your Ideas" hackathon. Drivers post trips at a price they set, riders going the same way ask for a seat and chat to agree a meeting point, then board with a four-digit code. Works in any country and installs to a phone\'s home screen.',
-    meta: "AWS Amplify hackathon, 2026",
-    stack: ["React", "TypeScript", "AWS Amplify", "Postgres"],
-    accent: "#f5b52e",
-    cover: "web",
-    tagline: "Share the road.",
-    image: "/projects/togethere-web.webp",
-    imageAlt:
-      "Togethere web landing page: Share the road, two friends sitting on a car roof at sunset",
-    imageRatio: 960 / 600,
-    repo: `${GITHUB}/togethere-web`,
   },
   {
     id: "twinline",
