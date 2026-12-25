@@ -64,7 +64,7 @@ const PROJECTS: Project[] = [
     accent: "#f5b52e",
     cover: "web",
     tagline: "Fill the car.",
-    image: "/projects/togethere-web.webp",
+    image: "/projects/togethere-web-2.webp",
     imageAlt:
       "Togethere web landing page: Fill the car. Free the road., two friends sitting on a car roof at sunset",
     imageRatio: 960 / 600,
